@@ -1060,6 +1060,7 @@ static void slave_on_rx(uint32_t t_irq)
     s_stats.reply_skipped++;
     return;
   }
+  listen(s_hop);
   if (clear_to_send())
   {
     transmit(build_frame(s_cfg.slave_payload));
